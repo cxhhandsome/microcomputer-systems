@@ -16,10 +16,9 @@ start:
     mov     word [es:8], nmi_ser        ; 08h offset
     mov     word [es:10], cs            ; 0ah segment
     pop     es
-    ; ---- 8253 counter 2: 100kHz / 5000 = 20Hz (50ms) ----
-    ; CLK0/CLK1/CLK2 all tied to 100kHz; only T2 used, OUT0/OUT1 floating
+    ; ---- 8253 T2: 100kHz / 5000 = 20Hz (50ms) ----
     mov     dx, 56h                     ; control register
-    mov     al, 0B7h                    ; T2: mode 3 (square wave), BCD, lo/hi
+    mov     al, 0B7h                    ; T2: mode 3, BCD, lo/hi
     out     dx, al
     mov     dx, 54h
     mov     al, 00h                     ; 5000 (BCD) low
@@ -38,7 +37,7 @@ nmi_ser:
     cmp     byte [count], 20            ; 20 x 50ms = 1s
     jb      isr_exit
     mov     byte [count], 0
-    mov     dx, 48h                     ; digit latch (7427: /WR+A0+IO1)
+    mov     dx, 48h                     ; digit latch (7427: /WR + A0 + /IO1 -> 48h)
     mov     al, [si]
     out     dx, al
     inc     si

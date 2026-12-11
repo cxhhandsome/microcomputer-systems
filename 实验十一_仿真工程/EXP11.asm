@@ -1,5 +1,5 @@
 ; EXP11.ASM  8253 定时 1s 数码管加 1 + NMI 中断   陈贤豪(202405010121) 丁旋(202405010134)
-; ===== 数据段、栈段、段寄存器与 8253 计数器 2 初始化 =====
+; ===== 数据段、栈段、段寄存器与 8253 T2 初始化 =====
 data segment
     count db 0
     table db 3fh,06h,5bh,4fh,66h,6dh,7dh,07h,7fh,6fh   ; 0-9 共阴段码
@@ -22,8 +22,7 @@ start:
     mov word ptr es:[8],offset nmi_ser    ; 08h 放偏移
     mov word ptr es:[10],cs               ; 0ah 放段基址
     pop es
-; ---- 8253 计数器 2: 100kHz / 5000 = 20Hz (50ms) ----
-; CLK0/CLK1/CLK2 同接 100kHz 脉冲源, 仅 T2 工作, OUT0/OUT1 悬空
+; ---- 8253 T2: 100kHz 时钟 / 5000 = 20Hz (50ms) ----
     mov dx,56h                   ; 控制字寄存器
     mov al,0b7h                  ; T2: 方式3, BCD, 先低后高
     out dx,al
@@ -44,7 +43,7 @@ nmi_ser:
     cmp count,20                 ; 累计 20 次 = 1s
     jb  isr_exit
     mov count,0
-    mov dx,48h                   ; 数码管锁存口(7427: /WR+A0+IO1)
+    mov dx,48h                   ; 数码管锁存口(7427: /WR+/A0+/IO1 -> 48h)
     mov al,[si]
     out dx,al
     inc si
