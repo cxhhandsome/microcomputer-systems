@@ -1,8 +1,8 @@
-; EXP11.ASM  8253 å®šæ—¶ 1s æ•°ç ç®¡åŠ  1 + NMI ä¸­æ–­   é™ˆè´¤è±ª(202405010121) ä¸æ—‹(202405010134)
-; ===== æ•°æ®æ®µã€æ ˆæ®µã€æ®µå¯„å­˜å™¨ä¸ 8253 T2 åˆå§‹åŒ– =====
+; EXP11.ASM  8253 ¶¨Ê± 1s ÊıÂë¹Ü¼Ó 1 + NMI ÖĞ¶Ï   ³ÂÏÍºÀ(202405010121) ¶¡Ğı(202405010134)
+; ===== Êı¾İ¶Î¡¢Õ»¶Î¡¢¶Î¼Ä´æÆ÷Óë 8253 T2 ³õÊ¼»¯ =====
 data segment
     count db 0
-    table db 3fh,06h,5bh,4fh,66h,6dh,7dh,07h,7fh,6fh   ; 0-9 å…±é˜´æ®µç 
+    table db 3fh,06h,5bh,4fh,66h,6dh,7dh,07h,7fh,6fh   ; 0-9 ¹²Òõ¶ÎÂë
     tend  equ $
 data ends
 
@@ -14,42 +14,42 @@ code segment
 start:
     mov ax,data
     mov ds,ax
-    mov si,offset table          ; si æŒ‡å‘æ®µç è¡¨, ä¸­æ–­é‡Œç”¨
-; ---- è£…è½½ NMI(ç±»å‹å· 2) çš„ä¸­æ–­å‘é‡ -> 0000:0008h ----
+    mov si,offset table          ; si Ö¸Ïò¶ÎÂë±í, ÖĞ¶ÏÀïÓÃ
+; ---- ×°ÔØ NMI(ÀàĞÍºÅ 2) µÄÖĞ¶ÏÏòÁ¿ -> 0000:0008h ----
     push es
     xor ax,ax
     mov es,ax
-    mov word ptr es:[8],offset nmi_ser    ; 08h æ”¾åç§»
-    mov word ptr es:[10],cs               ; 0ah æ”¾æ®µåŸºå€
+    mov word ptr es:[8],offset nmi_ser    ; 08h ·ÅÆ«ÒÆ
+    mov word ptr es:[10],cs               ; 0ah ·Å¶Î»ùÖ·
     pop es
-; ---- 8253 T2: 100kHz æ—¶é’Ÿ / 5000 = 20Hz (50ms) ----
-    mov dx,56h                   ; æ§åˆ¶å­—å¯„å­˜å™¨
-    mov al,0b7h                  ; T2: æ–¹å¼3, BCD, å…ˆä½åé«˜
+; ---- 8253 T2: 100kHz Ê±ÖÓ / 5000 = 20Hz (50ms) ----
+    mov dx,56h                   ; ¿ØÖÆ×Ö¼Ä´æÆ÷
+    mov al,0b7h                  ; T2: ·½Ê½3, BCD, ÏÈµÍºó¸ß
     out dx,al
     mov dx,54h
-    mov al,00h                   ; åˆå€¼ 5000(BCD) ä½å­—èŠ‚
+    mov al,00h                   ; ³õÖµ 5000(BCD) µÍ×Ö½Ú
     out dx,al
-    mov al,50h                   ; é«˜å­—èŠ‚
+    mov al,50h                   ; ¸ß×Ö½Ú
     out dx,al
 here:
-    jmp here                     ; ä¸»ç¨‹åºç©ºè½¬, è®¡æ•°ä¸æ˜¾ç¤ºå…¨ç”±ä¸­æ–­å®Œæˆ
+    jmp here                     ; Ö÷³ÌĞò¿Õ×ª, ¼ÆÊıÓëÏÔÊ¾È«ÓÉÖĞ¶ÏÍê³É
 
-; ---- NMI ä¸­æ–­æœåŠ¡ç¨‹åº: 20 æ¬¡(1s) æ•°ç ç®¡åŠ  1 ----
+; ---- NMI ÖĞ¶Ï·şÎñ³ÌĞò: 20 ´Î(1s) ÊıÂë¹Ü¼Ó 1 ----
 nmi_ser:
     push ax
     push dx
-    ; si ä¸èƒ½å‹æ ˆä¿å­˜: å®ƒè¦è·¨ä¸­æ–­ä¿æŒ, å¦åˆ™ inc si è¢« pop è¿˜åŸ, æ•°ç ç®¡æ°¸è¿œåœåœ¨åŒä¸€æ®µç 
+    ; si ²»ÄÜÑ¹Õ»±£´æ: ËüÒª¿çÖĞ¶Ï±£³Ö, ·ñÔò inc si ±» pop »¹Ô­, ÊıÂë¹ÜÓÀÔ¶Í£ÔÚÍ¬Ò»¶ÎÂë
     inc count
-    cmp count,20                 ; ç´¯è®¡ 20 æ¬¡ = 1s
+    cmp count,20                 ; ÀÛ¼Æ 20 ´Î = 1s
     jb  isr_exit
     mov count,0
-    mov dx,48h                   ; æ•°ç ç®¡é”å­˜å£(7427: /WR+/A0+/IO1 -> 48h)
+    mov dx,48h                   ; ÊıÂë¹ÜËø´æ¿Ú(7427: /WR+/A0+/IO1 -> 48h)
     mov al,[si]
     out dx,al
     inc si
     cmp si,offset tend
     jb  isr_exit
-    mov si,offset table          ; 9 ä¹‹åå›å·åˆ° 0
+    mov si,offset table          ; 9 Ö®ºó»Ø¾íµ½ 0
 isr_exit:
     pop dx
     pop ax

@@ -1,5 +1,5 @@
 ; EXP11 (FASM build)  8253 timer 1s digit + NMI   -> MZ exe for Proteus 8086
-; Group: é™ˆè´¤è±ª(202405010121) ä¸æ—‹(202405010134)
+; Group: ³ÂÏÍºÀ(202405010121) ¶¡Ğı(202405010134)
 format MZ
 entry main:start
 stack 100h
@@ -32,7 +32,7 @@ here:
 nmi_ser:
     push    ax
     push    dx
-    ; si ä¸å†å‹æ ˆä¿å­˜: å®ƒå¿…é¡»è·¨ä¸­æ–­ä¿æŒ, å¦åˆ™ inc si ä¼šè¢« pop è¿˜åŸ -> æ•°ç ç®¡æ°¸è¿œåœåœ¨åŒä¸€æ®µç 
+    ; si ²»ÔÙÑ¹Õ»±£´æ: Ëü±ØĞë¿çÖĞ¶Ï±£³Ö, ·ñÔò inc si »á±» pop »¹Ô­ -> ÊıÂë¹ÜÓÀÔ¶Í£ÔÚÍ¬Ò»¶ÎÂë
     inc     byte [count]
     cmp     byte [count], 20            ; 20 x 50ms = 1s
     jb      isr_exit
