@@ -1,0 +1,8 @@
+# 安装包与破解补丁不入库
+软件/
+# Proteus 用户工作区（本机个性化布局）
+*.workspace
+# 临时/解包目录
+.simwork/
+.pds_extract/
+.audit/
